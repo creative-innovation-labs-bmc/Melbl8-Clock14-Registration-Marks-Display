@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QL6vkh+XpTgFIKpXqv7woJi+GfEZ2AItIqlzlS3tRvI='; style-src 'sha256-WrM9FOtNFyMjwEBEh9tz4E5jsr/44B+8iO0MVd5Iz+s='; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fN6U41am1NW1iXvi38MJJOFOPVgqr7dfEWmP7RAEQyg='; style-src 'sha256-WrM9FOtNFyMjwEBEh9tz4E5jsr/44B+8iO0MVd5Iz+s='; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Registration Marks · Clock 14</title>
 <style>
   /* Embedded fonts keep playback independent of installed fonts and connectivity. */
@@ -506,6 +506,7 @@ License: Apache-2.0
   let lastBlinkPhase;
   const blinkEnd = 135;
   const detailEnd = 100;
+  const flickerStrength = 0.5;
   const sampleStart = Date.UTC(2026, 0, 12, 3, 32, 56);
   const sampleLength = 16000;
 
@@ -516,9 +517,9 @@ License: Apache-2.0
     const detailProgress = Math.min(1, phase / detailEnd);
     const inkSnap = 1 - progress * progress * (3 - 2 * progress);
     const detailSnap = 1 - detailProgress;
-    rootStyle.setProperty('--snap-alpha', (inkSnap * 0.68).toFixed(3));
-    rootStyle.setProperty('--detail-alpha', (detailSnap * 0.475).toFixed(3));
-    rootStyle.setProperty('--detail-alpha-light', (detailSnap * 0.95).toFixed(3));
+    rootStyle.setProperty('--snap-alpha', (inkSnap * 0.68 * flickerStrength).toFixed(3));
+    rootStyle.setProperty('--detail-alpha', (detailSnap * 0.475 * flickerStrength).toFixed(3));
+    rootStyle.setProperty('--detail-alpha-light', (detailSnap * 0.95 * flickerStrength).toFixed(3));
   }
 
   function paint(now) {
